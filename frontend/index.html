@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Study — Learn Faster. Remember Longer. Stay in Flow.</title>
+  <meta
+    name="description"
+    content="Aura Study is a free-tier AI student study companion featuring Visual Doubt Solver (ELI12) and Feynman Teach It Back."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            aura: {
+              bg: "#09090b",
+              slate: "#0f172a",
+              violet: "#8b5cf6",
+              indigo: "#6366f1",
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="min-h-screen text-zinc-100 antialiased selection:bg-violet-500/30 selection:text-violet-100">
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#09090b]/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 shadow-lg shadow-violet-500/30">
+          <svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-white">Aura Study</h1>
+            <span class="rounded-full border border-violet-400/30 bg-violet-500/10 px-2 py-0.5 text-[11px] font-medium text-violet-300">
+              Phase 1 MVP
+            </span>
+          </div>
+          <p class="text-xs text-zinc-400">Learn Faster. Remember Longer. Stay in Flow.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <span
+          id="health-badge"
+          class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-zinc-300"
+          title="Backend connection status"
+        >
+          <span id="health-dot" class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="health-text">Checking API…</span>
+        </span>
+        <button
+          id="api-settings-toggle"
+          type="button"
+          class="rounded-lg border border-white/10 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-violet-400/40 hover:text-white"
+        >
+          API URL
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible API URL Config Bar -->
+    <div id="api-settings-panel" class="hidden border-t border-white/10 bg-slate-950/90">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div class="flex flex-1 flex-wrap items-center gap-2">
+          <label for="api-base-input" class="text-xs font-medium text-zinc-400">Backend API URL:</label>
+          <input
+            id="api-base-input"
+            type="url"
+            placeholder="http://127.0.0.1:8000"
+            class="min-w-[240px] flex-1 rounded-lg border border-white/15 bg-zinc-900/90 px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-violet-500 focus:outline-none"
+          />
+          <button
+            id="api-base-save"
+            type="button"
+            class="rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-violet-500"
+          >
+            Save & Ping
+          </button>
+          <button
+            id="api-base-reset"
+            type="button"
+            class="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-zinc-400 transition hover:text-white"
+          >
+            Reset
+          </button>
+        </div>
+        <p class="text-[11px] text-zinc-500">Point this to your Render backend URL after deploying.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:py-9">
+    <!-- Hero / Workspace Intro -->
+    <section class="mb-7 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+      <div>
+        <div class="mb-2 inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          100% In-Memory Processing • Zero Disk or DB Retention
+        </div>
+        <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          Turn dense notes into instant clarity.
+        </h2>
+        <p class="mt-1.5 max-w-2xl text-sm text-zinc-400">
+          Drop a textbook PDF, snap a diagram, or paste raw notes. Understand it like you're 12, then teach it back to lock it into memory.
+        </p>
+      </div>
+    </section>
+
+    <!-- Material Input Card (Feature A) -->
+    <section class="aura-glass mb-7 rounded-2xl p-5 sm:p-6">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-semibold text-white">1. Add Study Material</h3>
+          <p class="text-xs text-zinc-400">PDFs & images are processed strictly in RAM and discarded right after extraction.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] uppercase tracking-wider text-zinc-500">Quick sample:</span>
+          <button
+            type="button"
+            data-sample="photosynthesis"
+            class="sample-btn rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-300 transition hover:border-violet-400/40 hover:bg-violet-500/15 hover:text-white"
+          >
+            Photosynthesis
+          </button>
+          <button
+            type="button"
+            data-sample="tcp"
+            class="sample-btn rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-300 transition hover:border-violet-400/40 hover:bg-violet-500/15 hover:text-white"
+          >
+            TCP vs UDP
+          </button>
+        </div>
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-12">
+        <!-- Drag & Drop File Upload -->
+        <div class="lg:col-span-5">
+          <label
+            id="dropzone"
+            for="file-input"
+            class="flex h-full min-h-[168px] cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-slate-950/50 p-5 text-center transition hover:border-violet-400/50 hover:bg-slate-900/60"
+          >
+            <input
+              id="file-input"
+              type="file"
+              accept=".pdf,image/png,image/jpeg,image/webp,image/gif"
+              class="hidden"
+            />
+            <div id="dropzone-empty" class="flex flex-col items-center">
+              <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/15 text-violet-300">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+                </svg>
+              </div>
+              <p class="text-sm font-medium text-zinc-200">Drop PDF or textbook image here</p>
+              <p class="mt-1 text-xs text-zinc-400">or click to browse • PDF, PNG, JPG, WEBP (max 10 MB)</p>
+            </div>
+
+            <div id="file-preview" class="hidden w-full flex-col items-center gap-2.5">
+              <img id="image-preview-thumb" alt="Selected upload preview" class="hidden max-h-24 rounded-lg border border-white/15 object-contain" />
+              <div class="flex max-w-full items-center gap-2 rounded-lg border border-violet-400/30 bg-violet-500/10 px-3 py-1.5">
+                <span id="file-badge-type" class="rounded bg-violet-500/30 px-1.5 py-0.5 text-[10px] font-bold uppercase text-violet-200">FILE</span>
+                <span id="file-name-label" class="truncate text-xs font-medium text-zinc-100"></span>
+                <span id="file-size-label" class="shrink-0 text-[11px] text-zinc-400"></span>
+              </div>
+              <button
+                id="clear-file-btn"
+                type="button"
+                class="text-xs font-medium text-rose-300 transition hover:text-rose-200"
+              >
+                Remove file
+              </button>
+            </div>
+          </label>
+        </div>
+
+        <!-- Raw Text Paste -->
+        <div class="flex flex-col lg:col-span-7">
+          <div class="mb-1.5 flex items-center justify-between">
+            <label for="raw-text-input" class="text-xs font-medium text-zinc-300">
+              Or paste raw study notes / textbook paragraph
+            </label>
+            <button
+              id="clear-text-btn"
+              type="button"
+              class="text-xs text-zinc-500 transition hover:text-zinc-300"
+            >
+              Clear text
+            </button>
+          </div>
+          <textarea
+            id="raw-text-input"
+            rows="6"
+            placeholder="Paste lecture notes, a tricky physics concept, code snippet, or biology chapter excerpt here..."
+            class="w-full flex-1 resize-y rounded-xl border border-white/15 bg-slate-950/60 p-3.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Language Selector & Global Action -->
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="language-select" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            Language
+          </label>
+          <select
+            id="language-select"
+            class="rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2 text-sm font-medium text-zinc-100 focus:border-violet-500 focus:outline-none"
+          >
+            <option value="English">English</option>
+            <option value="Telugu">Telugu (తెలుగు)</option>
+            <option value="Tenglish">Tenglish (Telugu + English)</option>
+            <option value="Hindi">Hindi (हिन्दी)</option>
+            <option value="Tamil">Tamil (தமிழ்)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="material-error" class="hidden text-xs font-medium text-rose-400"></span>
+          <button
+            id="explain-submit-btn"
+            type="button"
+            class="aura-glow-btn inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span id="explain-btn-label">Explain Like I'm 12</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Tab Workspace -->
+    <section>
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div role="tablist" aria-label="Study workspace modes" class="inline-flex rounded-xl border border-white/10 bg-slate-950/75 p-1">
+          <button
+            id="tab-explain-btn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow transition"
+          >
+            Tab 1: Explain (Visual Doubt Solver)
+          </button>
+          <button
+            id="tab-teach-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="rounded-lg px-4 py-2 text-sm font-medium text-zinc-400 transition hover:text-white"
+          >
+            Tab 2: Teach It Back (Feynman Method)
+          </button>
+        </div>
+
+        <span id="active-topic-pill" class="hidden items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 text-xs text-violet-200">
+          <span class="h-1.5 w-1.5 rounded-full bg-violet-400"></span>
+          <span id="active-topic-pill-text"></span>
+        </span>
+      </div>
+
+      <!-- TAB 1: EXPLAIN -->
+      <div id="panel-explain" role="tabpanel" class="space-y-5">
+        <!-- Empty State -->
+        <div id="explain-empty" class="aura-glass rounded-2xl p-8 text-center">
+          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-400/25 bg-violet-500/10 text-violet-300">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+          <h4 class="text-base font-semibold text-white">Your Visual Doubt Solver awaits</h4>
+          <p class="mx-auto mt-1 max-w-md text-xs text-zinc-400">
+            Upload a PDF/image or paste text above, choose your preferred language, and click <strong class="text-zinc-200">Explain Like I'm 12</strong>.
+          </p>
+        </div>
+
+        <!-- Loading State -->
+        <div id="explain-loading" class="hidden aura-glass rounded-2xl p-8 text-center">
+          <div class="mx-auto mb-3 h-9 w-9 animate-spin rounded-full border-2 border-violet-500/30 border-t-violet-400"></div>
+          <p class="text-sm font-medium text-violet-200">Breaking down concepts with everyday analogies…</p>
+          <p class="mt-1 text-xs text-zinc-400">Processing strictly in memory</p>
+        </div>
+
+        <!-- Result Card -->
+        <div id="explain-result" class="hidden space-y-5 fade-slide-in">
+          <div class="aura-glass rounded-2xl p-6">
+            <div class="mb-4 flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-violet-400">Explain Like I'm 12</span>
+                <h3 id="explain-title" class="mt-1 text-xl font-bold text-white sm:text-2xl"></h3>
+              </div>
+              <span id="explain-model-badge" class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-zinc-400"></span>
+            </div>
+
+            <div id="explain-body" class="space-y-3 text-sm leading-relaxed text-zinc-200 whitespace-pre-line"></div>
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-2">
+            <!-- Key Takeaways -->
+            <div class="aura-glass rounded-2xl p-5">
+              <h4 class="mb-3 flex items-center gap-2 text-sm font-semibold text-indigo-300">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Key Takeaways for Revision
+              </h4>
+              <ul id="explain-takeaways" class="space-y-2.5 text-sm text-zinc-200"></ul>
+            </div>
+
+            <!-- Quick Check Question + Next Action -->
+            <div class="aura-glass flex flex-col justify-between rounded-2xl p-5">
+              <div>
+                <h4 class="mb-2.5 flex items-center gap-2 text-sm font-semibold text-violet-300">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01" />
+                    <circle cx="12" cy="12" r="9" />
+                  </svg>
+                  Quick Check Question
+                </h4>
+                <p id="explain-question" class="rounded-xl border border-violet-400/20 bg-violet-500/10 p-3.5 text-sm leading-relaxed text-zinc-100"></p>
+              </div>
+
+              <button
+                id="go-teach-back-btn"
+                type="button"
+                class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-4 py-2.5 text-sm font-semibold text-indigo-200 transition hover:bg-indigo-500/25 hover:text-white"
+              >
+                Ready? Teach It Back (Feynman Mode) →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TEACH IT BACK -->
+      <div id="panel-teach" role="tabpanel" class="hidden space-y-5">
+        <div class="aura-glass rounded-2xl p-5 sm:p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-semibold text-white">Teach It Back in Your Own Words</h3>
+              <p class="text-xs text-zinc-400">
+                The Feynman Method: explain the topic simply as if teaching a friend. Type or use the mic!
+              </p>
+            </div>
+            <button
+              id="toggle-context-btn"
+              type="button"
+              class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-300 transition hover:text-white"
+            >
+              Edit Reference Context
+            </button>
+          </div>
+
+          <!-- Topic Context Reference (Auto-filled from Tab 1 or editable) -->
+          <div id="context-editor-wrap" class="mb-4 hidden">
+            <label for="teach-context-input" class="mb-1.5 block text-xs font-medium text-zinc-400">
+              Reference Topic Context (auto-populated from Explain tab or paste your own)
+            </label>
+            <textarea
+              id="teach-context-input"
+              rows="4"
+              placeholder="Paste or summarize the topic you are trying to teach back..."
+              class="w-full rounded-xl border border-white/15 bg-slate-950/70 p-3 text-xs text-zinc-200 placeholder-zinc-500 focus:border-violet-500 focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div id="context-preview-banner" class="mb-4 rounded-xl border border-white/10 bg-slate-950/60 px-3.5 py-2.5 text-xs text-zinc-400">
+            <span class="font-semibold text-zinc-200">Reference loaded:</span>
+            <span id="context-preview-text">No topic context yet — run Explain first or click "Edit Reference Context".</span>
+          </div>
+
+          <!-- Student Explanation Input + Voice Mic -->
+          <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <label for="student-explanation-input" class="text-xs font-medium text-zinc-300">
+              Your Explanation
+            </label>
+            <div class="flex items-center gap-2">
+              <span id="speech-status" class="text-xs text-zinc-400"></span>
+              <button
+                id="mic-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-violet-400/35 bg-violet-500/15 px-3 py-1.5 text-xs font-semibold text-violet-200 transition hover:bg-violet-500/25"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8" />
+                </svg>
+                <span id="mic-btn-label">Speak Explanation</span>
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="student-explanation-input"
+            rows="6"
+            placeholder="Pretend you're explaining this to a classmate who missed class. Don't worry about jargon—clarity wins!"
+            class="w-full rounded-xl border border-white/15 bg-slate-950/60 p-3.5 text-sm text-zinc-100 placeholder-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+          ></textarea>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <span id="teach-error" class="text-xs font-medium text-rose-400"></span>
+            <button
+              id="teach-submit-btn"
+              type="button"
+              class="aura-glow-btn inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
+            >
+              <span id="teach-btn-label">Evaluate My Understanding</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Teach-Back Loading -->
+        <div id="teach-loading" class="hidden aura-glass rounded-2xl p-8 text-center">
+          <div class="mx-auto mb-3 h-9 w-9 animate-spin rounded-full border-2 border-indigo-500/30 border-t-indigo-400"></div>
+          <p class="text-sm font-medium text-indigo-200">Checking your clarity, accuracy, and gaps…</p>
+        </div>
+
+        <!-- Teach-Back Result -->
+        <div id="teach-result" class="hidden space-y-5 fade-slide-in">
+          <!-- Score Banner -->
+          <div class="aura-glass flex flex-col items-center justify-between gap-5 rounded-2xl p-6 sm:flex-row">
+            <div class="flex items-center gap-5">
+              <div class="relative flex h-24 w-24 shrink-0 items-center justify-center">
+                <svg class="h-24 w-24 -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="none" />
+                  <circle
+                    id="score-ring"
+                    cx="50"
+                    cy="50"
+                    r="42"
+                    stroke="url(#auraScoreGrad)"
+                    stroke-width="8"
+                    stroke-linecap="round"
+                    fill="none"
+                    stroke-dasharray="263.89"
+                    stroke-dashoffset="263.89"
+                    class="transition-all duration-700 ease-out"
+                  />
+                  <defs>
+                    <linearGradient id="auraScoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#8b5cf6" />
+                      <stop offset="100%" stop-color="#6366f1" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="clarity-score-value" class="text-2xl font-extrabold text-white">0</span>
+                  <span class="text-[10px] uppercase tracking-wider text-zinc-400">/ 100</span>
+                </div>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-violet-400">Feynman Clarity Score</span>
+                <h4 id="clarity-verdict" class="mt-0.5 text-lg font-bold text-white"></h4>
+                <p id="teach-model-badge" class="mt-1 text-xs text-zinc-400"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Column Breakdown -->
+          <div class="grid gap-4 md:grid-cols-3">
+            <div class="aura-glass rounded-2xl p-5">
+              <h4 class="mb-3 text-sm font-semibold text-emerald-400">What You Nailed</h4>
+              <ul id="nailed-list" class="space-y-2 text-sm text-zinc-200"></ul>
+            </div>
+            <div class="aura-glass rounded-2xl p-5">
+              <h4 class="mb-3 text-sm font-semibold text-amber-400">What You Missed</h4>
+              <ul id="missed-list" class="space-y-2 text-sm text-zinc-200"></ul>
+            </div>
+            <div class="aura-glass rounded-2xl p-5">
+              <h4 class="mb-3 text-sm font-semibold text-rose-300">Gentle Corrections</h4>
+              <ul id="corrections-list" class="space-y-2 text-sm text-zinc-200"></ul>
+            </div>
+          </div>
+
+          <!-- Next Tip -->
+          <div class="rounded-2xl border border-violet-400/30 bg-gradient-to-r from-violet-500/15 to-indigo-500/15 p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-violet-300">Next Actionable Tip</span>
+            <p id="next-tip-text" class="mt-1 text-sm font-medium text-white"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
